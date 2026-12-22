@@ -1,0 +1,3 @@
+# Cliques registrados localmente — dado de uso, não vai pro repositório
+data/*.jsonl
+node_modules/
