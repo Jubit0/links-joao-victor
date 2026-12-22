@@ -151,3 +151,22 @@ footer {
   .links a, .projetos a { transition: none; }
   .links a:hover, .projetos a:hover { transform: none; }
 }
+
+/* ---------- Responsivo (320px → desktop) ---------- */
+html, body { overflow-x: clip; }
+img { max-width: 100%; }
+.avatar { width: min(112px, 36vw); height: auto; aspect-ratio: 1; }
+h1 { font-size: clamp(1.32rem, 6vw, 1.55rem); overflow-wrap: break-word; }
+.resumo, .sobre, .descricao, .rotulo { overflow-wrap: break-word; }
+.links a, .projetos a { min-height: 54px; display: flex; flex-direction: column; justify-content: center; }
+.stack li, .tag { overflow-wrap: anywhere; }
+
+@media (max-width: 420px) {
+  body { padding: 1.8rem 1rem 1.6rem; }
+  section { margin-top: 1.8rem; }
+  .links a, .projetos a { padding: 0.9rem 1rem; }
+}
+@media (min-width: 900px) {
+  .perfil, main, footer { max-width: 620px; }
+  body { padding-top: 3.5rem; }
+}
