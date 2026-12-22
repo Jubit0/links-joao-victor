@@ -170,3 +170,36 @@ h1 { font-size: clamp(1.32rem, 6vw, 1.55rem); overflow-wrap: break-word; }
   .perfil, main, footer { max-width: 620px; }
   body { padding-top: 3.5rem; }
 }
+
+/* ---------- Fundo fluido imersivo ---------- */
+/* Aurora lenta sobre o grafite: verde, roxo e laranja bem suaves em deriva.
+   Só transform/opacity, sem blur pesado. */
+body::before, body::after {
+  content: ""; position: fixed; inset: -25vmax; z-index: -1; pointer-events: none;
+  will-change: transform, opacity;
+}
+body::before {
+  background:
+    radial-gradient(44vmax 30vmax at 18% 8%, rgba(62,207,142,.20), transparent 65%),
+    radial-gradient(40vmax 28vmax at 86% 22%, rgba(155,126,222,.18), transparent 65%),
+    radial-gradient(36vmax 26vmax at 62% 92%, rgba(242,153,74,.13), transparent 65%);
+  animation: aurora-a 34s ease-in-out infinite alternate;
+}
+body::after {
+  background:
+    radial-gradient(34vmax 24vmax at 78% 78%, rgba(62,207,142,.12), transparent 65%),
+    radial-gradient(30vmax 22vmax at 8% 64%, rgba(155,126,222,.13), transparent 65%);
+  animation: aurora-b 26s ease-in-out infinite alternate;
+}
+.perfil, main, footer { position: relative; z-index: 1; }
+@keyframes aurora-a {
+  from { transform: translate3d(-2vmax,-1vmax,0) scale(1); opacity: .85; }
+  to   { transform: translate3d(2.5vmax,2vmax,0) scale(1.08); opacity: 1; }
+}
+@keyframes aurora-b {
+  from { transform: translate3d(2vmax,1vmax,0) scale(1.06); opacity: .7; }
+  to   { transform: translate3d(-2vmax,-1.5vmax,0) scale(.98); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
+}
